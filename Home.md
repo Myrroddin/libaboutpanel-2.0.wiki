@@ -6,7 +6,7 @@ LibAboutPanel-2.0 has two APIs: one works like Ackis' LibAboutPanel, and the sec
 
 ---@param `AddOn` the name of which you are attaching the panel. String
 
----@param `parent` **optional*** name in Interface Options. String or nil
+---@param `parent` **optional** name in Interface Options. String or nil
 
 If `parent` is provided, the panel will be under `[+]`; otherwise, the panel will be a normal AddOn category.
 
