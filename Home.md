@@ -1,26 +1,32 @@
 LibAboutPanel-2.0 has two APIs: one works like Ackis' LibAboutPanel, and the second is embedded into AceConfig-3.0's options table for an addon.
 
 # Create a new About panel like Ackis' LibAboutPanel
+
+`addon:CreateAboutPanel(AddOn[, parent])`
+
+---@param `AddOn` the name of which you are attaching the panel. String
+
+---@param `parent` **optional*** name in Interface Options. String or nil
+
+If `parent` is provided, the panel will be under `[+]`; otherwise, the panel will be a normal AddOn category.
+
+---@return `frame` to do as you wish
 ```lua
-@name addon:CreateAboutPanel
-@paramsig AddOn[, parent]
-@param AddOn the name of which you are attaching the panel. String
-@param parent optional AddOn name in Interface Options. String or nil
--- If parent is provided, the panel will be under [+]
--- otherwise, the panel will be a normal AddOn category
-@return frame to do as you wish
-@usage local aboutFrame = MyAddOn:CreateAboutPanel("MyAddOn", "MyAddOn")
--- OR
-MyAddOn:CreateAboutPanel("MyAddOn", "MyAddOn")
+local aboutFrame = MyAddOn:CreateAboutPanel("MyAddOn", "MyAddOn")
 ```
 
 # Creates a table of an AddOn's ToC fields. Requires AceConfig-3.0 options table
+
 see http://www.wowace.com/addons/ace3/pages/api/ace-config-3-0/
+
+`addon:AboutOptionsTable(AddOn)`
+
+---@param `AddOn` name string whose ToC you want to be parsed.
+
+---@return `aboutTable` suitable for use with AceConfig-3.0.
+
 ```lua
-@name addon:AboutOptionsTable
-@param AddOn name string whose ToC you want parsed
-@return aboutTable suitable for use with AceConfig-3.0
-@usage -- assuming options is your top-level table
+-- assuming options is your top-level table
 local options = {} -- put your regular stuff here
 options.args.aboutTable = MyAddOn:AboutOptionsTable("MyAddOn")
 options.args.aboutTable.order = -1 -- use any number in the hierarchy. -1 means "put it last"
