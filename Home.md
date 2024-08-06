@@ -1,10 +1,12 @@
+# APIs
+
 LibAboutPanel-2.0 has two APIs: one works like Ackis' LibAboutPanel, and the second is embedded into AceConfig-3.0's options table for an addon.
 
-# Create a new About panel like Ackis' LibAboutPanel
+## Create a new About panel like Ackis' LibAboutPanel
 
 `addon:CreateAboutPanel(AddOn[, parent])`
 
----@param `AddOn` the name of which you are attaching the panel. String
+---@param `AddOn` the name of the addon which you are attaching the panel. String
 
 ---@param `parent` **optional** name in Interface Options. String or nil
 
@@ -15,15 +17,17 @@ If `parent` is provided, the panel will be under `[+]`; otherwise, the panel wil
 local aboutFrame = MyAddOn:CreateAboutPanel("MyAddOn", "MyAddOn")
 ```
 
-# Creates a table of an AddOn's ToC fields. Requires AceConfig-3.0 options table
+## Creates a table of an AddOn's ToC fields. Requires AceConfig-3.0 options table
 
 see http://www.wowace.com/addons/ace3/pages/api/ace-config-3-0/
 
 `addon:AboutOptionsTable(AddOn)`
 
----@param `AddOn` name string whose ToC you want to be parsed.
+---@param `AddOn` *name* addon whose ToC you want to be parsed.
 
 ---@return `aboutTable` suitable for use with AceConfig-3.0.
+
+### Short example
 
 ```lua
 -- assuming options is your top-level table
