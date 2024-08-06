@@ -54,9 +54,9 @@ function MyAddOn:OnInitialize()
                 set = function(info, value)
                     self.db.profile.enableAddOn = value
                     if value then 
-                        self:OnEnable()
+                        self:Enable()
                     else
-                        self:OnDisable()
+                        self:Disable()
                     end
                 end
             }
